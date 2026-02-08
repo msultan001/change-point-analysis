@@ -37,6 +37,50 @@ This document outlines the comprehensive workflow for analyzing Brent Crude Oil 
 
 ---
 
+## 1.5 Event Database Structure
+
+### Event Table Schema
+
+Our structured event database contains 15 key geopolitical and economic events that potentially influenced Brent Oil prices. The table uses the following schema:
+
+**Columns**:
+- `Date` (YYYY-MM-DD): Exact date of the event
+- `Event` (String): Short name/title of the event
+- `Type` (Categorical): Either "Geopolitical" or "Economic"
+- `Expected_Impact` (Categorical): "Increase", "Decrease", or "Mixed"
+- `Description` (Text): Detailed explanation of the event and its oil market implications
+
+### Complete Event Database (15 Events)
+
+| Date | Event | Type | Expected Impact | Description |
+|------|-------|------|----------------|-------------|
+| 1990-08-02 | Gulf War Begins | Geopolitical | Increase | Iraq invades Kuwait, leading to major supply disruption concerns and oil price spike |
+| 1997-07-02 | Asian Financial Crisis | Economic | Decrease | Financial crisis in East Asia leads to reduced demand and oil price collapse |
+| 2001-09-11 | September 11 Attacks | Geopolitical | Increase | Terrorist attacks in US create uncertainty and temporary market disruption |
+| 2003-03-20 | Iraq War | Geopolitical | Increase | US invasion of Iraq raises concerns about Middle East oil supply stability |
+| 2008-09-15 | Global Financial Crisis | Economic | Decrease | Lehman Brothers collapse triggers global recession and dramatic oil demand drop |
+| 2010-12-17 | Arab Spring Begins | Geopolitical | Increase | Political upheaval across Middle East and North Africa disrupts oil production |
+| 2011-03-11 | Fukushima Nuclear Disaster | Economic | Mixed | Japan nuclear disaster shifts global energy policies and oil demand patterns |
+| 2014-11-27 | OPEC Refuses Production Cut | Economic | Decrease | OPEC maintains production despite oversupply, triggering oil price crash |
+| 2016-11-30 | OPEC Production Cut Agreement | Economic | Increase | OPEC agrees to first production cut since 2008 to stabilize prices |
+| 2018-05-08 | US Exits Iran Nuclear Deal | Geopolitical | Increase | US reimposed sanctions on Iran reduce global oil supply |
+| 2020-03-11 | COVID-19 Pandemic Declaration | Economic | Decrease | WHO declares pandemic, global lockdowns cause unprecedented demand collapse |
+| 2020-04-20 | WTI Oil Price Goes Negative | Economic | Decrease | Historic negative oil prices due to storage capacity limits and demand destruction |
+| 2021-02-15 | Texas Winter Storm | Economic | Increase | Extreme weather disrupts US oil production and refining capacity |
+| 2022-02-24 | Russia-Ukraine War | Geopolitical | Increase | Russian invasion of Ukraine triggers sanctions and major supply concerns |
+| 2023-10-07 | Israel-Hamas Conflict | Geopolitical | Increase | Conflict in Gaza raises concerns about broader Middle East stability |
+
+**Event Selection Criteria**:
+1. **Impact Magnitude**: Events with documented significant impact on oil markets
+2. **Geographic Diversity**: Coverage of Middle East, Asia, North America, Europe
+3. **Type Balance**: Mix of geopolitical (8 events) and economic (7 events) factors
+4. **Temporal Coverage**: Spanning 1990-2023 to capture multiple market eras
+5. **Causality Evidence**: Events with clear theoretical link to oil price dynamics
+
+**Data Source**: Historical analysis from EIA reports, academic literature, and financial news archives
+
+---
+
 ## 2. Exploratory Data Analysis (EDA)
 
 ### 2.1 Summary Statistics
@@ -288,7 +332,112 @@ Where regime switches at change points:
 
 ---
 
-## 7. Quality Assurance
+## 7. Stakeholder Communication Strategy
+
+### Target Audiences and Deliverable Formats
+
+Change point analysis results will be communicated to different stakeholder groups through tailored formats:
+
+#### 7.1 Executive Summary (C-Suite, Board Members)
+
+**Format**: 2-page executive brief  
+**Contents**:
+- Key findings (3-5 major change points identified)
+- Business implications (risk assessment, strategic planning insights)
+- Visualizations: Timeline of regimes with major events highlighted
+- Recommended actions
+
+**Delivery**: PDF report, quarterly board presentation slides
+
+#### 7.2 Investment Research Report (Portfolio Managers, Analysts)
+
+**Format**: 15-20 page detailed analytical report  
+**Contents**:
+- Full methodology description
+- Statistical analysis results (posterior distributions, credible intervals)
+- Regime characteristics (mean, volatility, duration for each period)
+- Event correlation analysis
+- Investment implications (sector rotation strategies, hedging recommendations)
+- Forecasting insights for portfolio allocation
+- Technical appendix with model diagnostics
+
+**Delivery**: PDF report with embedded interactive plots, monthly email distribution
+
+#### 7.3 Policymaker Brief (Government Energy Agencies)
+
+**Format**: 5-page policy brief  
+**Contents**:
+- Market stability assessment
+- Identification of crisis periods vs stable periods
+- Geopolitical event impact analysis
+- Policy implications (strategic reserves, energy security)
+- Risk indicators and early warning signals
+- Plain language explanations (minimal technical jargon)
+
+**Delivery**: PDF brief, quarterly webinar presentations, policy portal dashboard
+
+#### 7.4 Interactive Dashboard (Internal Analysts, Data Scientists)
+
+**Format**: Web-based interactive application  
+**Contents**:
+- Real-time change point probability tracking
+- Drill-down capability for specific time periods
+- Event overlay toggle
+- Regime classification probabilities
+- Model diagnostic plots
+- Data export functionality (CSV, Excel)
+- API access for integration with other systems
+
+**Technology**: Plotly Dash or Streamlit  
+**Delivery**: Internal web server, updated daily
+
+#### 7.5 Academic Publication (Research Community)
+
+**Format**: Journal article (20-30 pages)  
+**Contents**:
+- Literature review
+- Full methodological details
+- Model specification and justification
+- Reproducibility information (code, data availability)
+- Comparison with alternative methods
+- Limitations and future research directions
+
+**Delivery**: Submission to Energy Economics, Journal of Applied Econometrics, or similar
+
+#### 7.6 Public Communication (Media, General Public)
+
+**Format**: Blog post, infographic, short video  
+**Contents**:
+- High-level findings in accessible language
+- Visual timeline of oil price eras
+- Contextualization with world events
+- What it means for consumers (gas prices, heating costs)
+
+**Delivery**: Company blog, LinkedIn, YouTube, press releases
+
+### Communication Channels Summary
+
+| Stakeholder | Primary Format | Frequency | Delivery Method | Technical Depth |
+|-------------|---------------|-----------|-----------------|----------------|
+| Executives | 2-page brief | Quarterly | PDF, Presentation | Low (high-level) |
+| Investors/Analysts | 15-20 page report | Monthly | PDF, Email | High (detailed) |
+| Policymakers | 5-page brief | Quarterly | PDF, Webinar | Medium (accessible) |
+| Internal Teams | Interactive dashboard | Daily updates | Web app | High (exploratory) |
+| Researchers | Journal article | One-time | Publication | Very High (reproducible) |
+| Public | Blog/Infographic | Ad-hoc | Social media | Low (general interest) |
+
+### Consistency Across Formats
+
+All communications will maintain:
+- **Consistent core findings**: Same identified change points across all formats
+- **Transparent uncertainty**: Credible intervals reported where appropriate
+- **Clear assumptions**: Documentation of model limitations
+- **Visual branding**: Consistent color schemes and chart styles
+- **Version control**: Date stamps and version numbers on all documents
+
+---
+
+## 8. Quality Assurance
 
 ### Code Quality
 - Modular, reusable functions
@@ -310,6 +459,6 @@ Where regime switches at change points:
 
 ---
 
-## Summary
+## 9. Summary
 
 This workflow provides a systematic approach to analyzing Brent Oil prices for change points, combining classical time series methods with modern Bayesian techniques. The analysis proceeds from data understanding through exploratory analysis to sophisticated modeling, culminating in actionable insights about historical oil market regimes and their relationship to global events.
