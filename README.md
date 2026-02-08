@@ -110,12 +110,3 @@ See `docs/analysis_workflow.md` for detailed methodology.
 
 This project is for educational purposes.
 
-## Author
-
-Mohammed Sultan
-
-## References
-
-- EIA Brent Crude Oil Price Data
-- Historical geopolitical event timelines
-- PyMC documentation on switching models
