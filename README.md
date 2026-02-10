@@ -49,7 +49,44 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 3. Install required packages:
 ```bash
-pip install pandas numpy matplotlib seaborn jupyter scipy statsmodels pymc arviz
+pip install pandas numpy matplotlib seaborn jupyter scipy statsmodels arviz
+```
+
+## Dashboard Setup (Task 3)
+
+The project includes a Flask backend and a React frontend for visualizing the change point analysis results.
+
+### Backend Setup
+1. Navigate to the project root.
+2. Install dependencies:
+   ```bash
+   pip install -r backend/requirements.txt
+   ```
+3. Run the Flask server:
+   ```bash
+   python backend/app.py
+   ```
+   The API will be available at `http://localhost:5000`.
+
+### Frontend Setup
+1. Navigate to the `frontend` directory:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   The dashboard will be available at `http://localhost:5173`.
+
+### Quick Start
+You can run both backend and frontend using the provided PowerShell script:
+```powershell
+./run_dashboard.ps1
 ```
 
 ### Running the Analysis
